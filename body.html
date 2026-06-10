@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solobium Koffie | Kedai Kopi Nyaman & Estetik</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (via CDN untuk pembuatan cepat) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tema Tailwind Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f5',
+                            100: '#f4ede6',
+                            200: '#e8dbce',
+                            300: '#d4bea7',
+                            400: '#b8987b',
+                            500: '#a37c58', // Warna utama (Coklat Kopi Muda)
+                            600: '#8a6242',
+                            700: '#6f4c36',
+                            800: '#5c4131', // Warna teks gelap
+                            900: '#4a362a', // Coklat Kopi Gelap
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Efek tambahan untuk animasi lambat */
+        .fade-in { animation: fadeIn 1.5s ease-in-out; }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Menyembunyikan scrollbar untuk tampilan lebih bersih di menu */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans bg-coffee-50 text-coffee-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-2">
+                    <img src="image_f12e11.jpg" alt="Solobium Logo" class="h-10 w-10 object-cover rounded-full border border-white/20" onerror="this.src='https://placehold.co/100x100/14110F/D08C60?text=S'">
+                    <span class="font-serif font-bold text-2xl text-coffee-900">Solobium Koffie</span>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beranda" class="text-coffee-600 hover:text-coffee-900 font-medium transition">Beranda</a>
+                    <a href="#tentang" class="text-coffee-600 hover:text-coffee-900 font-medium transition">Tentang Kami</a>
+                    <a href="#menu" class="text-coffee-600 hover:text-coffee-900 font-medium transition">Menu</a>
+                    <a href="#ulasan" class="text-coffee-600 hover:text-coffee-900 font-medium transition">Ulasan</a>
+                    <a href="#lokasi" class="bg-coffee-600 text-white px-5 py-2 rounded-full hover:bg-coffee-700 transition shadow-md">Kunjungi Kami</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-coffee-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-coffee-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#beranda" class="block px-3 py-3 text-coffee-700 hover:bg-coffee-50 font-medium">Beranda</a>
+                <a href="#tentang" class="block px-3 py-3 text-coffee-700 hover:bg-coffee-50 font-medium">Tentang Kami</a>
+                <a href="#menu" class="block px-3 py-3 text-coffee-700 hover:bg-coffee-50 font-medium">Menu</a>
+                <a href="#ulasan" class="block px-3 py-3 text-coffee-700 hover:bg-coffee-50 font-medium">Ulasan</a>
+                <a href="#lokasi" class="block px-3 py-3 mt-4 bg-coffee-600 text-white rounded-lg mx-4">Kunjungi Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image (Gambar ilustrasi kafe) -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop" alt="Suasana Solobium Koffie" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-coffee-900/80 to-coffee-900/40"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in mt-16">
+            <span class="text-coffee-200 tracking-widest uppercase text-sm font-semibold mb-4 block">Kedai Kopi Pilihanmu</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Seduhan Sempurna <br> di Ruang Nyaman
+            </h1>
+            <p class="text-lg md:text-xl text-coffee-100 mb-10 max-w-2xl mx-auto font-light">
+                Nikmati perpaduan biji kopi pilihan dan suasana semi-outdoor yang menenangkan. Tempat terbaik untuk bersantai, bekerja, atau sekadar bercengkerama.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-coffee-500 text-white px-8 py-3 rounded-full font-medium text-lg hover:bg-coffee-600 hover:-translate-y-1 transition transform duration-300 shadow-lg">Lihat Menu Kami</a>
+                <a href="#lokasi" class="bg-white/10 backdrop-blur-sm text-white border border-white/30 px-8 py-3 rounded-full font-medium text-lg hover:bg-white hover:text-coffee-900 transition duration-300">Rute Lokasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami & Highlight -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Gambar -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=2070&auto=format&fit=crop" alt="Kopi Solobium" class="rounded-2xl shadow-2xl z-10 relative">
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-4 border-coffee-300 rounded-2xl z-0"></div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-6 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-3 border border-coffee-100">
+                        <div class="bg-yellow-100 p-3 rounded-full text-yellow-500 text-xl">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-coffee-900 text-xl">4.6 / 5</p>
+                            <p class="text-sm text-gray-500">289+ Ulasan Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teks -->
+                <div>
+                    <h2 class="text-sm font-bold text-coffee-500 tracking-wider uppercase mb-2">Tentang Kami</h2>
+                    <h3 class="text-4xl font-serif font-bold text-coffee-900 mb-6">Lebih dari Sekadar Kedai Kopi</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Terletak di lokasi yang asri, Solobium Koffie menawarkan pengalaman ngopi dengan nuansa semi-outdoor yang sejuk dan menenangkan. Kami menyajikan berbagai pilihan minuman dan makanan ringan dengan harga yang sangat bersahabat, mulai dari <strong>Rp 25.000 hingga Rp 50.000</strong>.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-coffee-100 w-12 h-12 rounded-full flex items-center justify-center text-coffee-600 flex-shrink-0">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900">Makan di Tempat</h4>
+                                <p class="text-sm text-gray-500">Ruangan nyaman dan bersih untuk bersantai.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-coffee-100 w-12 h-12 rounded-full flex items-center justify-center text-coffee-600 flex-shrink-0">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900">Bawa Pulang</h4>
+                                <p class="text-sm text-gray-500">Kemasan aman untuk dinikmati di rumah.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-coffee-100 w-12 h-12 rounded-full flex items-center justify-center text-coffee-600 flex-shrink-0">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900">Free WiFi</h4>
+                                <p class="text-sm text-gray-500">Koneksi cepat untuk bekerja atau tugas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-coffee-100 w-12 h-12 rounded-full flex items-center justify-center text-coffee-600 flex-shrink-0">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900">Area Terbuka</h4>
+                                <p class="text-sm text-gray-500">Sirkulasi udara segar yang menenangkan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-coffee-500 tracking-wider uppercase mb-2">Pilihan Spesial</h2>
+                <h3 class="text-4xl font-serif font-bold text-coffee-900 mb-4">Menu Solobium Koffie</h3>
+                <p class="text-gray-600">Terbuat dari bahan berkualitas dengan kisaran harga ramah di kantong (Rp 25.000 - Rp 50.000).</p>
+            </div>
+
+            <!-- Kategori Menu (Kopi) -->
+            <h4 class="text-2xl font-serif font-bold text-coffee-800 mb-8 flex items-center">
+                <span class="bg-coffee-200 h-px flex-grow mr-4"></span>
+                <i class="fa-solid fa-mug-hot mr-2"></i> Kopi Signature
+                <span class="bg-coffee-200 h-px flex-grow ml-4"></span>
+            </h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Item Menu 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=2135&auto=format&fit=crop" alt="Es Kopi Susu Solobium" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow-md">Rekomendasi</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900">Es Kopi Susu Solobium</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 28.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Perpaduan espresso khas Solobium, susu segar, dan gula aren premium.</p>
+                    </div>
+                </div>
+
+                <!-- Item Menu 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1974&auto=format&fit=crop" alt="Cafe Latte" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900">Classic Cafe Latte</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 30.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Espresso halus dengan foam susu tebal yang lembut, bisa disajikan panas atau dingin.</p>
+                    </div>
+                </div>
+
+                <!-- Item Menu 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1974&auto=format&fit=crop" alt="Americano" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900">Iced Americano</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 25.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Kopi hitam pekat yang menyegarkan, cocok untuk memulai hari Anda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategori Menu (Non-Kopi & Makanan) -->
+            <h4 class="text-2xl font-serif font-bold text-coffee-800 mb-8 flex items-center">
+                <span class="bg-coffee-200 h-px flex-grow mr-4"></span>
+                <i class="fa-solid fa-ice-cream mr-2"></i> Non-Kopi & Cemilan
+                <span class="bg-coffee-200 h-px flex-grow ml-4"></span>
+            </h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item Menu 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://blog.piquelife.com/wp-content/uploads/2020/04/Creamy-Matcha-Latte-Main-1.png" alt="Matcha Latte" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900">Creamy Matcha Latte</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 35.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Bubuk matcha asli Jepang dipadukan dengan susu kental yang manis dan creamy.</p>
+                    </div>
+                </div>
+
+                <!-- Item Menu 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.idntimes.com/post/20230712/tips-membuat-kentang-goreng-anti-lembek-dan-tetap-kriuk-resep-kentang-goreng-mcd-kentang-goreng-kfc-9cde86371d7fc78c91ae80a6ffab250e-2c28a950c10d937a546160e888ed397c.jpg?tr=w-1200,f-webp,q-75&width=1200&format=webp&quality=75" alt="Kentang Goreng" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900"> French Fries</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 25.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Kentang goreng renyah dengan taburan keju parmesan dan aroma minyak truffle.</p>
+                    </div>
+                </div>
+
+                <!-- Item Menu 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group border border-coffee-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Semarang/o/1758765338712-unnamed_(35)/0rmlcgd17wxlkbr.jpeg" alt="Platter" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h5 class="font-bold text-xl text-coffee-900">Solobium Mix Platter</h5>
+                            <span class="font-bold text-coffee-600 text-lg">Rp 45.000</span>
+                        </div>
+                        <p class="text-sm text-gray-500">Porsi besar berisi sosis, kentang, dan nugget. Cocok untuk dinikmati bersama teman-teman.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Form Reservasi -->
+    <form id="reservation-form" class="bg-coffee-50 p-8 rounded-2xl shadow-sm border border-coffee-100">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <label class="block text-sm font-medium text-coffee-700 mb-2">Nama Lengkap</label>
+            <input type="text" id="nama" required class="w-full p-3 rounded-lg border border-coffee-200 focus:ring-2 focus:ring-coffee-500 outline-none">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-coffee-700 mb-2">Nomor WhatsApp</label>
+            <input type="tel" id="whatsapp" required class="w-full p-3 rounded-lg border border-coffee-200 focus:ring-2 focus:ring-coffee-500 outline-none">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-coffee-700 mb-2">Tanggal</label>
+            <input type="date" id="tanggal" required class="w-full p-3 rounded-lg border border-coffee-200 focus:ring-2 focus:ring-coffee-500 outline-none">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-coffee-700 mb-2">Jumlah Tamu</label>
+            <select id="jumlah" class="w-full p-3 rounded-lg border border-coffee-200 focus:ring-2 focus:ring-coffee-500 outline-none">
+                <option>1-2 Orang</option>
+                <option>3-5 Orang</option>
+                <option>6+ Orang</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="w-full mt-8 bg-coffee-900 text-white py-4 rounded-lg font-bold hover:bg-coffee-800 transition">Kirim Reservasi</button>
+</form>
+
+    <!-- Testimonial / Ulasan Singkat -->
+    <section id="ulasan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="flex justify-center text-yellow-400 text-2xl mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <h3 class="text-3xl font-serif font-bold text-coffee-900 mb-2">Kata Mereka Tentang Solobium</h3>
+                <p class="text-gray-600">Lebih dari 289 ulasan positif di Google Maps.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Ulasan 1 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-coffee-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-700 relative z-10 mt-4 mb-6 italic">"Tempatnya enak banget buat nongkrong sore, anginnya sepoi-sepoi. Es kopi susunya juara, harganya juga sangat bersahabat buat kantong mahasiswa."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-coffee-300 rounded-full flex items-center justify-center font-bold text-white">A</div>
+                        <div>
+                            <p class="font-bold text-coffee-900">Andika P.</p>
+                            <p class="text-xs text-gray-500">Local Guide</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ulasan 2 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-coffee-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-700 relative z-10 mt-4 mb-6 italic">"Pelayanan ramah dan cepat. Saya suka area outdooor-nya, sangat cozy dan tidak berisik. Rekomen banget platter dan matcha latte-nya."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-coffee-300 rounded-full flex items-center justify-center font-bold text-white">S</div>
+                        <div>
+                            <p class="font-bold text-coffee-900">Siti Rahma</p>
+                            <p class="text-xs text-gray-500">Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ulasan 3 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative hidden md:block">
+                    <i class="fa-solid fa-quote-left text-4xl text-coffee-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-700 relative z-10 mt-4 mb-6 italic">"Tempat langganan nugas! Colokan banyak, wifi lancar, dan yang pasti kopinya murah tapi ngga murahan. Parkiran juga lumayan luas."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-coffee-300 rounded-full flex items-center justify-center font-bold text-white">D</div>
+                        <div>
+                            <p class="font-bold text-coffee-900">Dimas A.</p>
+                            <p class="text-xs text-gray-500">Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Footer -->
+    <footer id="lokasi" class="bg-coffee-900 text-coffee-100 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                
+                <!-- Info Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <img src="image_f12e11.jpg" alt="Solobium Logo" class="h-10 w-10 object-cover rounded-full border border-white/20" onerror="this.src='https://placehold.co/100x100/14110F/D08C60?text=S'">
+                        <span class="font-serif font-bold text-3xl text-white">Solobium Koffie</span>
+                    </div>
+                    <p class="text-coffee-200 mb-6 max-w-sm leading-relaxed">
+                        Kedai Kopi bernuansa semi-outdoor menyajikan kopi berkualitas, makanan ringan, dan suasana hangat untuk setiap pertemuan Anda.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/solobium.koffie/" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@solobium.coffeehouse" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://wa.me/6281234567890" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Jam Buka</h4>
+                    <ul class="space-y-2 text-coffee-200">
+                        <li class="flex justify-between"><span>Senin - Jumat</span> <span>10:00 - 22:00</span></li>
+                        <li class="flex justify-between"><span>Sabtu - Minggu</span> <span>08:00 - 23:00</span></li>
+                        <li class="flex justify-between font-bold text-yellow-400 mt-2"><span>Buka Setiap Hari</span></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak & Maps -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Lokasi Kami</h4>
+                    <p class="text-coffee-200 mb-4 text-sm leading-relaxed">
+                        <i class="fa-solid fa-location-dot mr-2 text-coffee-400"></i> Kompleks Bharaduta jay, Benawa Tengah, Kec. Barabai, Kabupaten Hulu Sungai Tengah, Kalimantan Selatan 71313 </p>
+                    <a href="https://www.google.com/maps/place/solobium+koffie/@-2.5929135,115.3904735,697m/data=!3m1!1e3!4m15!1m8!3m7!1s0x2de56f004ab0c301:0xc8171398167b6c6d!2ssolobium+koffie!8m2!3d-2.5929189!4d115.3930484!10e1!16s%2Fg%2F11m6071d83!3m5!1s0x2de56f004ab0c301:0xc8171398167b6c6d!8m2!3d-2.5929189!4d115.3930484!16s%2Fg%2F11m6071d83?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D" 
+                    target="_blank" class="inline-block w-full text-center bg-white text-coffee-900 py-2 rounded-lg font-bold hover:bg-coffee-100 transition shadow-lg">
+                    <i class="fa-solid fa-diamond-turn-right mr-2"></i> Rute Google Maps
+                </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-coffee-800">
+            <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-coffee-400">
+                <p>&copy; 2026 Solobium Koffie. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Javascript Sederhana -->
+    <script>
+        const form = document.getElementById('reservation-form');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); // Mencegah form reload halaman
+
+        // Ambil nilai dari input
+        const nama = document.getElementById('nama').value;
+        const wa = document.getElementById('whatsapp').value;
+        const tanggal = document.getElementById('tanggal').value;
+        const jumlah = document.getElementById('jumlah').value;
+
+        // Nomor WhatsApp Anda (Ganti dengan nomor Anda, contoh: 628123456789)
+        const noTujuan = "6285136660256"; 
+
+        // Format pesan
+        const pesan = `Halo Admin Solobium Koffie, saya ingin reservasi tempat:%0A%0A` +
+                      `Nama: ${nama}%0A` +
+                      `WhatsApp: ${wa}%0A` +
+                      `Tanggal: ${tanggal}%0A` +
+                      `Jumlah Tamu: ${jumlah}`;
+
+        // Buka WhatsApp
+        const url = `https://wa.me/${noTujuan}?text=${pesan}`;
+        window.open(url, '_blank');
+    });
+        // Toggle Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Efek Navbar saat Scroll (Navbar berubah transparan menjadi solid)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white', 'bg-white/90');
+            }
+        });
+    </script>
+</body>
+</html>
